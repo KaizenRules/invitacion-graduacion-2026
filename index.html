@@ -231,11 +231,14 @@ form{display:grid;gap:16px;margin:34px auto 0;text-align:left;max-width:560px}
 .wall{display:grid;gap:16px;margin-top:44px}
 .note{background:var(--cream);color:var(--ink);border-radius:3px;padding:18px 20px 16px;border-left:4px solid var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.28);animation:pop .6s ease both}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.note.fija{border-left-color:var(--g600);background:linear-gradient(160deg,#fffaf0,#f1e5c4)}
+.note.fija p{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.5;margin-bottom:2px}
 .note .para{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold3);font-weight:700}
 .note p{font-size:1rem;line-height:1.55;margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .note .de{font-family:var(--script);font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--g700)}
 .empty{text-align:center;color:#c8d2c4}
 .more{display:flex;margin:24px auto 0}
+.more[hidden]{display:none}
 
 /* ===== CONFIRMAR ===== */
 .rsvp form{background:rgba(255,255,255,.62);border:1px solid rgba(201,162,79,.4);padding:30px 26px;border-radius:6px;box-shadow:0 24px 50px rgba(16,40,27,.1)}
@@ -244,6 +247,21 @@ footer{padding:70px 24px 64px;text-align:center;color:#d6dccb;background-color:v
 footer b{display:block;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(2.4rem,8vw,4rem);color:var(--gold2);line-height:1.1}
 footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
 
+/* ===== VISOR DE FOTOS ===== */
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#visor{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(5,12,8,.95);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+#visor.on{opacity:1;visibility:visible}
+#visor img{max-width:94vw;max-height:80vh;width:auto;height:auto;object-fit:contain;border:1px solid rgba(231,207,138,.7);border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:scale(.96);transition:transform .35s ease,opacity .25s ease;touch-action:pinch-zoom}
+#visor.on img{transform:none}
+#visor .vcap{margin-top:16px;font-family:var(--script);font-size:1.6rem;line-height:1.1;color:var(--gold2);text-align:center;padding:0 20px}
+#visor button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(231,207,138,.5);color:#f4ecd4;width:48px;height:48px;border-radius:50%;font-size:1.7rem;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:var(--sans)}
+#visor button:hover{background:rgba(231,207,138,.2)}
+#visor .vx{top:calc(16px + env(safe-area-inset-top));right:16px}
+#visor .vp{top:50%;margin-top:-24px}
+#visor .vprev{left:12px}#visor .vnext{right:12px}
+#visor .vcount{position:absolute;top:calc(28px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:.66rem;letter-spacing:.3em;color:#cdd5c3;pointer-events:none}
+html.visor-on,html.visor-on body{overflow:hidden}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
@@ -317,6 +335,16 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
     </span>
   </button>
   <button class="abreme" id="abrir2" type="button">Desata el lazo</button>
+</div>
+
+<!-- ===== VISOR DE FOTOS ===== -->
+<div id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <span class="vcount" id="vcount"></span>
+  <button class="vx" id="vx" type="button" aria-label="Cerrar">&times;</button>
+  <button class="vp vprev" id="vprev" type="button" aria-label="Foto anterior">&#8249;</button>
+  <img id="vimg" alt="">
+  <p class="vcap" id="vcap"></p>
+  <button class="vp vnext" id="vnext" type="button" aria-label="Foto siguiente">&#8250;</button>
 </div>
 
 <!-- ===== PRESENTACIÓN ===== -->
@@ -574,19 +602,22 @@ async function cargarMensajes(){
   let remoto=[];
   if(MENSAJES_API){try{const r=await fetch(MENSAJES_API);const j=await r.json();if(Array.isArray(j))remoto=j}catch(e){}}
   const vistos=new Set(remoto.map(m=>m.t+'|'+m.n));
-  mensajes=[...store.local().filter(m=>!vistos.has(m.t+'|'+m.n)),...remoto].sort((a,b)=>b.t-a.t);
+  mensajes=[...store.local().filter(m=>!vistos.has(m.t+'|'+m.n)),...remoto].filter(m=>!/^\s*prueba/i.test(m.n||'')).sort((a,b)=>b.t-a.t);
   pintar();
+}
+const BIENVENIDA={p:'Toda la promoción',m:'Que cada deseo escrito aquí las acompañe en esta nueva etapa. Gracias por ser parte de este día tan especial.'};
+function nota(m,i,fija){
+  const d=document.createElement('article');d.className='note'+(fija?' fija':'');d.style.rotate=fija?'0deg':((i*37%20)/10-1)+'deg';
+  const a=document.createElement('div');a.className='para';a.textContent='Para: '+m.p;
+  const p=document.createElement('p');p.textContent=m.m;
+  d.append(a,p);
+  if(!fija){const n=document.createElement('div');n.className='de';n.textContent='— '+m.n;d.append(n)}
+  return d;
 }
 function pintar(){
   const w=$('wall'); w.textContent='';
-  if(!mensajes.length){const p=document.createElement('p');p.className='empty';p.textContent='Todavía no hay mensajes. Anímate a escribir el primero.';w.append(p);$('more').hidden=true;return}
-  mensajes.slice(0,shown).forEach((m,i)=>{
-    const d=document.createElement('article');d.className='note';d.style.rotate=((i*37%20)/10-1)+'deg';
-    const a=document.createElement('div');a.className='para';a.textContent='Para: '+m.p;
-    const p=document.createElement('p');p.textContent=m.m;
-    const n=document.createElement('div');n.className='de';n.textContent='— '+m.n;
-    d.append(a,p,n);w.append(d);
-  });
+  w.append(nota(BIENVENIDA,0,true)); /* mensaje fijo, sin nombre */
+  mensajes.slice(0,shown).forEach((m,i)=>w.append(nota(m,i,false)));
   $('more').hidden=mensajes.length<=shown;
 }
 $('more').onclick=()=>{shown+=PAGE;pintar()};
@@ -707,6 +738,48 @@ $('music').onclick=()=>{
   if(!audio){audio=new Audio(MUSICA);audio.loop=true;audio.volume=.55}
   if(audio.paused){audio.play().catch(()=>{});$('music').classList.remove('paused')}else{audio.pause();$('music').classList.add('paused')}
 };
+
+/* ======== VISOR DE FOTOS ======== */
+const FOTOS=[
+  {src:'assets/foto1.jpg',alt:'Las graduadas de la Promoción 2026 con sus docentes, en toga y birrete',cap:'Promoción 2026 · con nuestras docentes'},
+  {src:'assets/foto2.jpg',alt:'Las alumnas de la Promoción 2026 posando en la plaza',cap:'Seis años juntas'}
+];
+let vi=0, vFoco=null;
+function verFoto(i){
+  vi=(i+FOTOS.length)%FOTOS.length; const f=FOTOS[vi];
+  $('vimg').src=f.src; $('vimg').alt=f.alt; $('vcap').textContent=f.cap; $('vcount').textContent=(vi+1)+' / '+FOTOS.length;
+}
+function abrirVisor(i){
+  vFoco=document.activeElement; verFoto(i);
+  $('visor').classList.add('on'); $('visor').setAttribute('aria-hidden','false');
+  document.documentElement.classList.add('visor-on'); $('vx').focus();
+}
+function cerrarVisor(){
+  $('visor').classList.remove('on'); $('visor').setAttribute('aria-hidden','true');
+  document.documentElement.classList.remove('visor-on'); if(vFoco&&vFoco.focus) vFoco.focus();
+}
+document.querySelectorAll('.hero-ph,.album figure,.banner').forEach(el=>{
+  const im=el.querySelector('img'); if(!im) return;
+  const idx=Math.max(0,FOTOS.findIndex(f=>im.getAttribute('src')===f.src));
+  el.classList.add('zoomable'); el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label','Ampliar foto');
+  el.addEventListener('click',()=>abrirVisor(idx));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirVisor(idx)}});
+});
+$('vx').onclick=cerrarVisor;
+$('vprev').onclick=e=>{e.stopPropagation();verFoto(vi-1)};
+$('vnext').onclick=e=>{e.stopPropagation();verFoto(vi+1)};
+$('visor').addEventListener('click',e=>{if(e.target===$('visor')||e.target===$('vcap'))cerrarVisor()});
+$('vimg').addEventListener('click',()=>verFoto(vi+1));
+addEventListener('keydown',e=>{
+  if(!$('visor').classList.contains('on')) return;
+  if(e.key==='Escape')cerrarVisor(); else if(e.key==='ArrowLeft')verFoto(vi-1); else if(e.key==='ArrowRight')verFoto(vi+1);
+});
+let tx=null;
+$('visor').addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$('visor').addEventListener('touchend',e=>{
+  if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; tx=null;
+  if(Math.abs(dx)>60) verFoto(vi+(dx<0?1:-1));
+},{passive:true});
 
 /* ======== CALENDARIO (.ics) ======== */
 $('ics').onclick=()=>{
