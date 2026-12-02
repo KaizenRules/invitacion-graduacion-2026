@@ -103,7 +103,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold3)}
 #saltar{position:fixed;z-index:103;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:none;border:0;color:rgba(244,236,212,.6);font:600 .66rem var(--sans);letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:10px 16px;opacity:0;visibility:hidden}
 #saltar:hover{color:var(--gold2)}
 .brand .shield{visibility:hidden}.brand.landed .shield{visibility:visible}
-.hero .inner>:nth-child(2){transition-delay:.15s}.hero .inner>:nth-child(3){transition-delay:.35s}.hero .inner>:nth-child(4){transition-delay:.55s}.hero .inner>:nth-child(5){transition-delay:.75s}
+.hero-txt>:nth-child(2){transition-delay:.15s}.hero-txt>:nth-child(3){transition-delay:.35s}.hero-txt>:nth-child(4){transition-delay:.55s}.hero-txt>:nth-child(5){transition-delay:.75s}
 
 /* ===== CABECERA FIJA ===== */
 #hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,26,16,.96),rgba(10,26,16,.8));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,79,.28);transform:translateY(-120%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -124,8 +124,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold3)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ===== INICIO ===== */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--hdr) + var(--tk) + 60px) 24px 70px;background:linear-gradient(180deg,rgba(10,26,16,.72) 0%,rgba(10,26,16,.66) 38%,rgba(10,26,16,.96) 100%),var(--noise),url(assets/foto1.jpg) 50% 28%/cover;background-color:var(--g950);background-size:100% 100%,240px 240px,cover}
+.hero{min-height:100svh;display:flex;align-items:center;padding:calc(var(--hdr) + var(--tk) + 44px) 24px 70px;background-color:var(--g900);background-image:var(--noise),var(--damask),radial-gradient(ellipse 80% 70% at 80% 10%,rgba(63,106,76,.55),transparent 70%),linear-gradient(180deg,var(--g800),var(--g950));background-size:240px 240px,200px 200px,100% 100%,100% 100%}
+.hero-grid{display:grid;gap:34px;align-items:center;width:100%}
+.hero-ph{position:relative;margin:0;order:-1;padding:10px;border:1px solid var(--gold);border-radius:6px;background:rgba(255,255,255,.04);box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-1.2deg)}
+.hero-ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border-radius:2px}
+.hero-ph figcaption{position:absolute;right:18px;bottom:-16px;background:var(--cream);color:var(--g800);font-family:var(--script);font-size:1.25rem;line-height:1;padding:7px 14px;border-radius:2px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(2deg)}
 .hero .kick{color:var(--gold2)}
+.hero .meta{margin-top:26px}
 .hero h1{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(3.4rem,12.5vw,8.2rem);line-height:.95;letter-spacing:-.02em;color:#fbf5e1;text-shadow:0 4px 40px rgba(0,0,0,.45)}
 .hero h1 .mg{font-weight:300;font-style:normal;font-size:.5em;letter-spacing:.04em;color:var(--gold2);vertical-align:.45em;margin-right:.1em}
 .hero h1 span{display:block;font-style:normal;font-size:.36em;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--gold2);margin-bottom:14px}
@@ -197,6 +202,11 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold3)}
 .crew p em{display:block;font-style:normal;font-family:var(--sans);font-size:.88rem;color:#4a5d50}
 
 /* ===== GRADUADAS ===== */
+.album{display:grid;gap:30px;max-width:860px;margin:0 auto 54px}
+.album figure{position:relative;margin:0;background:#fffaf0;padding:10px 10px 44px;box-shadow:0 22px 44px rgba(0,0,0,.45);transform:rotate(-1.6deg)}
+.album figure:nth-child(2){transform:rotate(1.4deg)}
+.album img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.album figcaption{position:absolute;left:0;right:0;bottom:8px;font-family:var(--script);font-size:1.5rem;line-height:1;color:var(--g700);text-align:center;font-weight:700}
 .arch{width:min(100%,380px);aspect-ratio:3/4;margin:0 auto 46px;border-radius:200px 200px 6px 6px;overflow:hidden;border:1px solid var(--gold);padding:8px;background:rgba(255,255,255,.04)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:42% 40%;border-radius:192px 192px 2px 2px;display:block}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;text-align:left}
@@ -243,13 +253,18 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
   :root{--hdr:68px;--tk:30px}
   section{padding:132px 48px}
   .band{padding:120px 48px}
-  .hero{padding:calc(var(--hdr) + var(--tk) + 80px) 64px 90px}
+  .hero{padding:calc(var(--hdr) + var(--tk) + 70px) 64px 90px}
+  .hero-grid{grid-template-columns:1.05fr 1fr;gap:64px}
+  .hero h1{font-size:clamp(3rem,5.6vw,5.8rem)}
+  .hero .meta div b{font-size:clamp(1.6rem,3vw,2.4rem)}
+  .hero-ph{order:2;transform:rotate(1.5deg)}
   .brand{font-size:1.6rem;letter-spacing:.3em;gap:12px}
   #music{font-size:.72rem;max-width:340px}
   .chaps{grid-template-columns:repeat(3,1fr);gap:48px}
   .words{grid-template-columns:1fr 1fr;gap:28px}
   .venue{grid-template-columns:1.1fr 1fr;gap:64px}
   .map{height:480px}
+  .album{grid-template-columns:1fr 1fr;gap:40px}
   .names{grid-template-columns:repeat(3,1fr);gap:16px}
   .g .nm{font-size:1.65rem}
   .wall{grid-template-columns:1fr 1fr;align-items:start}
@@ -319,7 +334,9 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
 
   <!-- INICIO -->
   <section class="hero" id="hero">
-    <div class="inner" style="width:100%">
+    <div class="inner hero-grid">
+      <figure class="hero-ph rv"><img src="assets/foto1.jpg" alt="Las graduadas de la Promoción 2026 con sus docentes, en toga y birrete"><figcaption>Promoción 2026 · 6to “A”</figcaption></figure>
+      <div class="hero-txt">
       <span class="kick rv">Graduación · I.E. 36001 Las Verdes</span>
       <h1 class="rv"><span>Promoción 2026</span><b class="mg">Mg.</b> María Curipaco Paytán</h1>
       <div class="meta rv">
@@ -329,6 +346,7 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
       </div>
       <p class="sub rv">Con el cariño de nuestras familias, los invitamos a la ceremonia de graduación de nuestra promoción.</p>
       <a class="scroll rv" href="#cuenta">Desliza hacia abajo</a>
+      </div>
     </div>
   </section>
 
@@ -408,7 +426,10 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
   <section class="dark" id="graduadas">
     <span class="deco bl" data-cluster="b"></span>
     <div class="inner c">
-      <div class="arch rv"><img src="assets/foto1.jpg" alt="Las graduadas de la Promoción 2026 con sus docentes" loading="lazy"></div>
+      <div class="album rv">
+        <figure><img src="assets/foto1.jpg" alt="Las graduadas de la Promoción 2026 con sus docentes" loading="lazy"><figcaption>Con nuestras docentes</figcaption></figure>
+        <figure><img src="assets/foto2.jpg" alt="Las alumnas de la Promoción 2026 posando en la plaza" loading="lazy"><figcaption>Seis años juntas</figcaption></figure>
+      </div>
       <span class="kick rv">I.E. 36001 Las Verdes · 6.º grado “A”</span>
       <h2 class="rv">Nuestras <em>graduadas</em></h2>
       <p class="lead rv">Somos 22 niñas que compartimos seis años. Estas son todas.</p>
