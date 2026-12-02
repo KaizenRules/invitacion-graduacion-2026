@@ -240,6 +240,29 @@ form{display:grid;gap:16px;margin:34px auto 0;text-align:left;max-width:560px}
 .more{display:flex;margin:24px auto 0}
 .more[hidden]{display:none}
 
+/* ===== FOTOS DE LOS INVITADOS ===== */
+.tinte{background-color:var(--cream2);background-image:var(--noise),var(--damask-cream),linear-gradient(180deg,var(--cream2),var(--cream3));background-size:240px 240px,200px 200px,100% 100%}
+.subir{max-width:560px;margin:34px auto 0;text-align:left}
+.drop{text-transform:none;letter-spacing:normal;font-weight:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--gold3);border-radius:8px;background:rgba(255,255,255,.55);padding:30px 18px;cursor:pointer;transition:background .2s,border-color .2s;color:var(--g800)}
+.drop:hover,.drop:focus-within{background:rgba(255,255,255,.85);border-color:var(--g600)}
+.drop svg{width:44px;height:44px;color:var(--gold3)}
+.drop b{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.1}
+.drop small{font-size:.8rem;color:#4a5d50;letter-spacing:.04em}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.previas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.previas img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:1px solid var(--gold3)}
+.subir .campo{margin-top:16px}
+.subir .btn{width:100%;margin-top:16px}
+.subir .btn[disabled]{opacity:.5;cursor:not-allowed}
+.subir .nota{font-size:.84rem;color:#4a5d50;margin-top:12px;text-align:center}
+.subir.off .drop{opacity:.55;cursor:not-allowed;pointer-events:none}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:44px}
+.galeria figure{position:relative;margin:0;background:#fffaf0;padding:6px 6px 26px;box-shadow:0 12px 26px rgba(16,40,27,.22);cursor:zoom-in}
+.galeria figure:nth-child(odd){transform:rotate(-1deg)}.galeria figure:nth-child(even){transform:rotate(1deg)}
+.galeria img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-family:var(--script);font-size:1.05rem;line-height:1.1;color:var(--g700);font-weight:700;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:760px){.galeria{grid-template-columns:repeat(4,1fr);gap:18px}}
+
 /* ===== CONFIRMAR ===== */
 .rsvp form{background:rgba(255,255,255,.62);border:1px solid rgba(201,162,79,.4);padding:30px 26px;border-radius:6px;box-shadow:0 24px 50px rgba(16,40,27,.1)}
 .rsvp .btn{width:100%}
@@ -496,6 +519,30 @@ html.visor-on,html.visor-on body{overflow:hidden}
     </div>
   </section>
 
+  <!-- FOTOS DE LOS INVITADOS -->
+  <section class="light tinte" id="fotos">
+    <div class="inner c">
+      <span class="kick rv">Álbum de todos</span>
+      <h2 class="rv">Comparte tus <em>fotos</em></h2>
+      <p class="lead rv">Si tienes fotos de las graduadas o de este año en Las Verdes, súbelas aquí para que todos las veamos.</p>
+      <form id="ff" class="subir rv" autocomplete="off">
+        <label class="drop" for="fi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
+          <b>Toca para elegir tus fotos</b>
+          <small>Hasta 3 fotos a la vez</small>
+          <input id="fi" type="file" accept="image/*" multiple>
+        </label>
+        <div class="previas" id="previas"></div>
+        <div class="campo"><label for="fn">Tu nombre</label><input id="fn" maxlength="40" placeholder="Ej. Familia Quispe"></div>
+        <input class="hp" id="fh" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <button class="btn main" id="fe" type="submit" disabled>Enviar fotos</button>
+        <p class="ok" id="fok" role="status"></p>
+        <p class="nota">Las fotos se revisan antes de aparecer. Sube solo fotos de la promoción y sus familias.</p>
+      </form>
+      <div class="galeria" id="galeria" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- CONFIRMAR -->
   <section class="dark rsvp" id="confirmar">
     <span class="deco tr" data-cluster="a"></span><span class="deco bl" data-cluster="b"></span>
@@ -537,7 +584,7 @@ const GRADUADAS = [
  ['YAURICASA TUCTO','Dafne Nicol']
 ];
 
-const VERSION='2026-12-02-b';
+const VERSION='2026-12-02-c';
 /* si el navegador guardó una copia vieja de la página, se recarga sola una vez con la nueva */
 (async()=>{try{
   if(sessionStorage.getItem('recargada'))return;
@@ -789,6 +836,61 @@ $('visor').addEventListener('touchend',e=>{
   if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; tx=null;
   if(Math.abs(dx)>60) verFoto(vi+(dx<0?1:-1));
 },{passive:true});
+
+/* ======== FOTOS DE LOS INVITADOS ======== */
+const FOTO_MAX=3, FOTO_KEY='fotos-lasverdes-2026-t';
+let fotosListas=false, elegidas=[];
+const miniatura=(id,w)=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
+function comprimir(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement('canvas');
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))}; im.src=url;
+})}
+function pintarGaleria(lista){
+  const g=$('galeria'); g.textContent='';
+  lista.slice().reverse().forEach(f=>{
+    const fig=document.createElement('figure'), im=document.createElement('img'), cap=document.createElement('figcaption');
+    im.src=miniatura(f.id,600); im.alt='Foto compartida por '+(f.n||'un invitado'); im.loading='lazy'; cap.textContent=f.n||'';
+    fig.append(im,cap); fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label','Ampliar foto');
+    const abrirla=()=>{FOTOS.push({src:miniatura(f.id,2000),alt:im.alt,cap:'Foto de '+(f.n||'un invitado')});abrirVisor(FOTOS.length-1)};
+    fig.addEventListener('click',abrirla); fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirla()}});
+    g.append(fig);
+  });
+}
+async function iniciarFotos(){
+  const form=$('ff'); let j=null;
+  if(MENSAJES_API){try{j=await (await fetch(MENSAJES_API+'?tipo=fotos')).json()}catch(e){}}
+  fotosListas=!!(j&&j.ok);
+  if(!fotosListas){ form.classList.add('off'); $('fi').disabled=true; $('fok').textContent='Estamos preparando este espacio. Muy pronto podrás subir tus fotos aquí.'; return; }
+  form.classList.remove('off'); $('fi').disabled=false; $('fok').textContent='';
+  pintarGaleria(j.fotos||[]);
+}
+$('fi').addEventListener('change',async()=>{
+  const ok=$('fok'); ok.textContent=''; $('previas').textContent=''; elegidas=[];
+  const files=[...$('fi').files].filter(f=>/^image\//.test(f.type)&&f.size<=25*1024*1024).slice(0,FOTO_MAX);
+  if($('fi').files.length>FOTO_MAX) ok.textContent='Elegimos las primeras '+FOTO_MAX+' fotos.';
+  for(const f of files){try{const d=await comprimir(f);elegidas.push(d);const im=document.createElement('img');im.src=d;im.alt='Vista previa';$('previas').append(im)}catch(e){}}
+  $('fe').disabled=!elegidas.length;
+});
+$('ff').onsubmit=async e=>{
+  e.preventDefault(); if($('fh').value||!fotosListas||!elegidas.length) return;
+  const ok=$('fok'); let last=0; try{last=+localStorage.getItem(FOTO_KEY)||0}catch(x){}
+  if(Date.now()-last<60000){ok.textContent='Espera un minuto antes de enviar más fotos.';return}
+  const nombre=$('fn').value.trim().slice(0,40);
+  if(!nombre){ok.textContent='Escribe tu nombre para enviar las fotos.';return}
+  $('fe').disabled=true; ok.textContent='Enviando…';
+  try{
+    for(const img of elegidas){
+      await fetch(MENSAJES_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'foto',n:nombre,img})});
+    }
+    try{localStorage.setItem(FOTO_KEY,String(Date.now()))}catch(x){}
+    ok.textContent='¡Gracias! Tus fotos se publicarán cuando las revisemos.';
+    elegidas=[]; $('previas').textContent=''; $('fi').value='';
+  }catch(err){ok.textContent='No se pudieron enviar. Revisa tu internet e inténtalo otra vez.';$('fe').disabled=false}
+};
+iniciarFotos();
 
 /* ======== CALENDARIO (.ics) ======== */
 $('ics').onclick=()=>{
