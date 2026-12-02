@@ -127,6 +127,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold3)}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--hdr) + var(--tk) + 60px) 24px 70px;background:linear-gradient(180deg,rgba(10,26,16,.72) 0%,rgba(10,26,16,.66) 38%,rgba(10,26,16,.96) 100%),var(--noise),url(assets/foto1.jpg) 50% 28%/cover;background-color:var(--g950);background-size:100% 100%,240px 240px,cover}
 .hero .kick{color:var(--gold2)}
 .hero h1{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(3.4rem,12.5vw,8.2rem);line-height:.95;letter-spacing:-.02em;color:#fbf5e1;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.hero h1 .mg{font-weight:300;font-style:normal;font-size:.5em;letter-spacing:.04em;color:var(--gold2);vertical-align:.45em;margin-right:.1em}
 .hero h1 span{display:block;font-style:normal;font-size:.36em;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--gold2);margin-bottom:14px}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:baseline;margin-top:30px;padding-top:22px;border-top:1px solid rgba(231,207,138,.35)}
 .hero .meta div b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,6vw,3rem);line-height:1;color:#fbf5e1}
@@ -320,7 +321,7 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
   <section class="hero" id="hero">
     <div class="inner" style="width:100%">
       <span class="kick rv">Graduación · I.E. 36001 Las Verdes</span>
-      <h1 class="rv"><span>Promoción 2026</span>María Curipaco Paytán</h1>
+      <h1 class="rv"><span>Promoción 2026</span><b class="mg">Mg.</b> María Curipaco Paytán</h1>
       <div class="meta rv">
         <div><b>26 de diciembre</b><small>Sábado</small></div>
         <div><b>4:00 p. m.</b><small>Hora</small></div>
@@ -593,15 +594,16 @@ const cv=$('petals'), cx=cv.getContext('2d'); let W,H,petals=[],running=false;
 function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
 addEventListener('resize',size); size();
 const COL=['#fffaf0','#f6ebc2','#efd98f','#e2c25e','#fff6dc','#cfe3c8'];
-function petal(top){return{x:Math.random()*W,y:top?-20-Math.random()*H*.3:Math.random()*H,s:7+Math.random()*9,v:.5+Math.random()*1.1,sw:Math.random()*Math.PI*2,ss:.01+Math.random()*.02,r:Math.random()*6,rs:(Math.random()-.5)*.05,c:COL[Math.random()*COL.length|0],a:.65+Math.random()*.3}}
-let limit=30; // los pétalos siguen cayendo todo el tiempo, en cantidad suave
-function startPetals(n){ if(reduce)return; for(let i=0;i<n;i++)petals.push(petal(true)); if(!running){running=true;requestAnimationFrame(loop)} }
+const MOV=()=>innerWidth<760; // en celular: menos pétalos, más chicos y más tenues
+function petal(top){const m=MOV();return{x:Math.random()*W,y:top?-20-Math.random()*H*.3:Math.random()*H,s:(7+Math.random()*9)*(m?.62:1),v:.5+Math.random()*1.1,sw:Math.random()*Math.PI*2,ss:.01+Math.random()*.02,r:Math.random()*6,rs:(Math.random()-.5)*.05,c:COL[Math.random()*COL.length|0],a:(.65+Math.random()*.3)*(m?.42:1)}}
+let limit=MOV()?11:30; // los pétalos siguen cayendo todo el tiempo, en cantidad suave
+function startPetals(n){ if(reduce)return; n=MOV()?Math.min(n,11):n; for(let i=0;i<n;i++)petals.push(petal(true)); if(!running){running=true;requestAnimationFrame(loop)} }
 const SP=Array.from({length:30},()=>({x:Math.random(),y:Math.random(),r:.9+Math.random()*1.8,p:Math.random()*6.28,s:.01+Math.random()*.02}));
 function loop(){
   if(document.hidden){requestAnimationFrame(loop);return}
   cx.clearRect(0,0,W,H);
   cx.fillStyle='#fffaf2';
-  SP.forEach(s=>{s.p+=s.s;s.y-=.0003;if(s.y<0)s.y=1;cx.globalAlpha=.25+.6*Math.abs(Math.sin(s.p));cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.283);cx.fill()});
+  SP.forEach(s=>{s.p+=s.s;s.y-=.0003;if(s.y<0)s.y=1;cx.globalAlpha=(.25+.6*Math.abs(Math.sin(s.p)))*(MOV()?.5:1);cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.283);cx.fill()});
   petals.forEach(p=>{
     p.y+=p.v; p.sw+=p.ss; p.x+=Math.sin(p.sw)*.7; p.r+=p.rs;
     if(p.y>H+20){ if(petals.length>limit){p.dead=true;return} Object.assign(p,petal(true)) }
