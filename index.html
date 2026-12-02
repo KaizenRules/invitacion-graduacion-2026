@@ -81,18 +81,32 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold3)}
 .polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 38%;display:block}
 .polaroid em{position:absolute;left:0;right:0;bottom:3px;font-family:var(--script);font-style:normal;font-size:1.1rem;line-height:1;color:var(--g700)}
 .hoja .tit{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.4rem;line-height:1.1;margin-top:14px}
-.hilo{display:block;position:absolute;left:-5px;right:-5px;bottom:38px;height:3px;border-radius:2px;background:var(--goldgrad);box-shadow:0 1px 3px rgba(0,0,0,.35);z-index:3;transform-origin:50% 50%;transition:transform .8s ease .1s,opacity .6s ease .35s}
-.nudo{display:block;position:absolute;left:50%;bottom:-4px;width:30%;transform:translateX(-50%);z-index:4;transition:transform 1s cubic-bezier(.5,0,.8,.6),opacity .8s ease .2s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
-.nudo svg{display:block;width:100%;height:auto}
 .abreme{font-family:var(--serif);font-style:italic;font-weight:400;font-size:2.1rem;color:#f4ecd4;border:0;border-bottom:1px solid rgba(231,207,138,.55);padding:0 8px 6px;background:none;cursor:pointer;letter-spacing:.01em;transition:opacity .4s}
 .abreme:hover{color:var(--gold2)}
-#cover.open .carta{animation:none;transform:rotate(0) scale(1.16) translateY(-5%);opacity:0}
-#cover.open .hilo{opacity:0;transform:scaleX(.05)}
-#cover.open .nudo{transform:translate(-50%,190px) rotate(46deg);opacity:0}
-#cover.open .abreme{opacity:0}
+
+.lazo{position:absolute;left:-6%;width:112%;bottom:14px;height:auto;z-index:3;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.lazo path[pathLength]{stroke-dasharray:1}
+#cover.open .carta{animation:none;pointer-events:none}
+#cover.open .abreme{opacity:0;pointer-events:none}
+
+/* ===== PRESENTACIÓN (logo + "presentan") ===== */
+#intro{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background-color:var(--g900);background-image:var(--noise),radial-gradient(ellipse 70% 55% at 50% 40%,#24543a 0%,#122c1e 55%,#07140c 100%);background-size:240px 240px,100% 100%;opacity:0;visibility:hidden;text-align:center;color:#f4ecd4}
+#intro.on{visibility:visible}
+.in-texts{position:absolute;left:0;right:0;top:56%;padding:0 24px}
+.in-texts p{position:absolute;left:0;right:0;opacity:0;font-family:var(--serif);font-weight:300;line-height:1.15}
+.in-inst{font-size:clamp(1.9rem,6.4vw,3.4rem);letter-spacing:.04em}
+.in-inst small,.in-class small{display:block;font-size:.66rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);font-family:var(--sans);font-weight:600;margin-bottom:12px}
+.in-class{font-size:clamp(2rem,7vw,3.6rem);font-style:italic}
+.in-class em{color:var(--gold2)}
+.in-pres{font-size:clamp(3rem,12vw,6.4rem);font-style:italic;letter-spacing:.01em;color:#fbf5e1}
+.shield-big{position:fixed;left:50%;top:36%;width:112px;height:134px;margin:-67px 0 0 -56px;z-index:102;opacity:0;visibility:hidden;background:#fff url(assets/original.webp);background-size:1000% auto;background-position:40.28% .59%;border:2px solid var(--gold);border-radius:14px;box-shadow:0 0 60px rgba(231,207,138,.35),0 14px 30px rgba(0,0,0,.5)}
+#saltar{position:fixed;z-index:103;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:none;border:0;color:rgba(244,236,212,.6);font:600 .66rem var(--sans);letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:10px 16px;opacity:0;visibility:hidden}
+#saltar:hover{color:var(--gold2)}
+.brand .shield{visibility:hidden}.brand.landed .shield{visibility:visible}
+.hero .inner>:nth-child(2){transition-delay:.15s}.hero .inner>:nth-child(3){transition-delay:.35s}.hero .inner>:nth-child(4){transition-delay:.55s}.hero .inner>:nth-child(5){transition-delay:.75s}
 
 /* ===== CABECERA FIJA ===== */
-#hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,26,16,.96),rgba(10,26,16,.8));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,79,.28);transform:translateY(-120%);transition:transform 1s cubic-bezier(.2,.8,.2,1) .3s}
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,26,16,.96),rgba(10,26,16,.8));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,79,.28);transform:translateY(-120%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 #hdr.show,#tk.show{transform:none}
 .brand{display:flex;align-items:center;gap:10px;color:#f4ecd4;text-decoration:none;font-family:var(--serif);font-size:1.1rem;letter-spacing:.2em;font-weight:500;white-space:nowrap}
 .brand .shield{width:28px;height:33px}
@@ -103,7 +117,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--gold3)}
 #music.paused .eq i{animation:none;height:4px}
 @keyframes eq{50%{transform:scaleY(.4)}}
 #music span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-#tk{position:fixed;top:var(--hdr);left:0;right:0;height:var(--tk);z-index:59;background:var(--g700);overflow:hidden;display:flex;align-items:center;transform:translateY(-300%);transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s}
+#tk{position:fixed;top:var(--hdr);left:0;right:0;height:var(--tk);z-index:59;background:var(--g700);overflow:hidden;display:flex;align-items:center;transform:translateY(-300%);transition:transform 1s cubic-bezier(.2,.8,.2,1) .25s}
 #tk .track{display:flex;white-space:nowrap;animation:marq 100s linear infinite;will-change:transform}
 #tk span{font-size:.68rem;letter-spacing:.18em;color:#f4ecd4;padding:0 4px;text-transform:uppercase;font-weight:500}
 #tk span b{color:var(--gold2);margin:0 12px;font-weight:400}
@@ -266,16 +280,36 @@ footer p{font-size:.7rem;letter-spacing:.24em;margin-top:16px;color:#aebaa9}
       <span class="pr">INVITACIÓN ESPECIAL</span>
       <span class="polaroid"><img src="assets/foto1.jpg" alt="Las graduadas de la Promoción 2026 con sus docentes"><em>Promoción 2026 · 6to “A”</em></span>
       <span class="tit">Con cariño, las esperamos<br>en nuestra graduación</span>
-      <span class="hilo"></span>
-      <span class="nudo" data-nudo></span>
+      <svg class="lazo" id="lazo" viewBox="0 0 400 80" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-width="3.2">
+          <path id="bL" pathLength="1" stroke="#d4ad4f" d="M200 40C160 43 110 37 60 40S10 42 -10 40"/>
+          <path id="bR" pathLength="1" stroke="#e7cf8a" d="M200 40C240 43 290 37 340 40S390 42 410 40"/>
+          <path id="tA" stroke="#c9a24f" d="M200 42C190 58 178 70 162 80"/>
+          <path id="tB" stroke="#e7cf8a" d="M200 42C212 58 226 68 244 78"/>
+          <path id="lA" stroke="#e7cf8a" d="M200 40C176 14 150 22 164 40C172 50 190 44 200 40"/>
+          <path id="lB" stroke="#d4ad4f" d="M200 40C224 14 250 22 236 40C228 50 210 44 200 40"/>
+        </g>
+        <g id="lzRose"></g>
+      </svg>
     </span>
   </button>
   <button class="abreme" id="abrir2" type="button">Desata el lazo</button>
 </div>
 
+<!-- ===== PRESENTACIÓN ===== -->
+<div id="intro" aria-hidden="true">
+  <div class="in-texts">
+    <p class="in-inst" id="inInst"><small>Institución Educativa</small>N.º 36001 Las Verdes</p>
+    <p class="in-class" id="inClass"><small>y la promoción de</small>6.º grado <em>“A”</em></p>
+    <p class="in-pres" id="inPres">presentan</p>
+  </div>
+</div>
+<div class="shield-big" id="inShield" role="img" aria-label="Escudo de la I.E. 36001 Las Verdes"></div>
+<button id="saltar" type="button">Saltar</button>
+
 <!-- ===== CABECERA ===== -->
 <header id="hdr">
-  <a class="brand" href="#inicio"><span class="shield" role="img" aria-label="Escudo"></span>LAS VERDES</a>
+  <a class="brand" id="brand" href="#inicio"><span class="shield" role="img" aria-label="Escudo"></span>LAS VERDES</a>
   <button id="music" class="paused" type="button" aria-label="Activar o pausar la música"><span class="eq"><i></i><i></i><i></i></span><span>Lleven su luz</span></button>
 </header>
 <div id="tk" aria-label="Graduadas de la promoción"><div class="track" id="track"></div></div>
@@ -484,7 +518,7 @@ function cluster(kind){
   return s+'</svg>';
 }
 document.querySelectorAll('[data-cluster]').forEach(e=>e.innerHTML=cluster(e.dataset.cluster));
-document.querySelectorAll('[data-nudo]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 52C42 62 30 80 22 98" fill="none" stroke="#c9a24f" stroke-width="3" stroke-linecap="round"/><path d="M60 52C78 62 90 80 98 98" fill="none" stroke="#e7cf8a" stroke-width="3" stroke-linecap="round"/>${leaf(60,44,40,-150)}${leaf(60,44,40,-30)}${rose(60,44,27,PAL.deep)}</svg>`);
+$('lzRose').innerHTML=`<g transform="translate(200 40) scale(.8)">${leaf(0,0,40,-150)}${leaf(0,0,40,-30)}${rose(0,0,27,PAL.deep)}</g>`;
 
 /* ======== GRADUADAS: tarjetas + barra superior ======== */
 const names=$('names');
@@ -580,22 +614,65 @@ function loop(){
   requestAnimationFrame(loop);
 }
 
-/* ======== ABRIR EL SOBRE ======== */
-let audio=null, abierto=false;
+/* ======== DESATAR EL LAZO + PRESENTACIÓN ======== */
+let audio=null, abierto=false, listo=false, revelada=false;
+const T=(el,kf,o)=>el.animate(kf,Object.assign({duration:600,fill:'forwards',easing:'cubic-bezier(.45,0,.25,1)'},o));
+const yIn=(a,b,off)=>[{opacity:0,transform:`translateY(${a}px)`},{opacity:1,transform:'none',offset:off[0]},{opacity:1,transform:'none',offset:off[1]},{opacity:0,transform:`translateY(${b}px)`}];
+function revelarPagina(){
+  if(revelada) return; revelada=true;
+  document.documentElement.classList.remove('locked');
+  scrollTo(0,0); observe(); startPetals(30);
+}
+function finalizar(){
+  if(listo) return; listo=true;
+  document.getAnimations().forEach(a=>a.cancel());
+  ['cover','intro','inShield','saltar'].forEach(i=>{const e=$(i);if(e)e.remove()});
+  $('hdr').classList.add('show'); $('tk').classList.add('show'); $('brand').classList.add('landed');
+  revelarPagina();
+}
 function abrir(){
   if(abierto) return; abierto=true;
   $('cover').classList.add('open');
   if(MUSICA){audio=new Audio(MUSICA);audio.loop=true;audio.volume=.55;audio.play().then(()=>$('music').classList.remove('paused')).catch(()=>{})}
-  setTimeout(()=>{ $('cover').classList.add('gone'); startPetals(30); },reduce?300:2300);
+  if(reduce){ setTimeout(finalizar,400); return; }
+  const O='200px 40px', g=id=>{const e=$(id);e.style.transformOrigin=O;return e};
+  const carta=$('abrir');
+  /* 1) el lazo se desata: tirón, lazadas que se aflojan, colas que se deslizan, hilo que se retira */
+  T(carta,[{transform:'rotate(-3deg) scale(1)'},{transform:'rotate(-5deg) scale(1.025)'},{transform:'rotate(-2deg) scale(1.012)'},{transform:'rotate(-3deg) scale(1)'}],{duration:520,fill:'none'});
+  T(g('tA'),[{transform:'none',opacity:1},{transform:'translate(-34px,16px) rotate(-16deg)',opacity:1,offset:.45},{transform:'translate(-190px,60px) rotate(-38deg)',opacity:0}],{duration:1100,delay:150});
+  T(g('tB'),[{transform:'none',opacity:1},{transform:'translate(30px,14px) rotate(14deg)',opacity:1,offset:.45},{transform:'translate(190px,64px) rotate(36deg)',opacity:0}],{duration:1100,delay:260});
+  T(g('lA'),[{transform:'scale(1) rotate(0deg)'},{transform:'scale(1.12) rotate(-6deg)',offset:.2},{transform:'scale(.4) rotate(-14deg)',offset:.7},{transform:'scale(0) rotate(-20deg)'}],{duration:800,delay:280});
+  T(g('lB'),[{transform:'scale(1) rotate(0deg)'},{transform:'scale(1.12) rotate(6deg)',offset:.2},{transform:'scale(.4) rotate(14deg)',offset:.7},{transform:'scale(0) rotate(20deg)'}],{duration:800,delay:360});
+  T($('bL'),[{strokeDashoffset:0},{strokeDashoffset:1}],{duration:1050,delay:700,easing:'cubic-bezier(.5,0,.9,.5)'});
+  T($('bR'),[{strokeDashoffset:0},{strokeDashoffset:1}],{duration:1050,delay:760,easing:'cubic-bezier(.5,0,.9,.5)'});
+  T(g('lzRose'),[{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:'translateY(14px) rotate(8deg)',opacity:1,offset:.22},{transform:'translateY(200px) rotate(60deg)',opacity:0}],{duration:1250,delay:900,easing:'cubic-bezier(.5,0,.9,.6)'});
+  /* 2) la carta se endereza, se acerca y se desvanece */
+  T(carta,[{transform:'rotate(-3deg) scale(1)',opacity:1},{transform:'rotate(0deg) scale(1.1) translateY(-3%)',opacity:1,offset:.55},{transform:'rotate(0deg) scale(1.18) translateY(-6%)',opacity:0}],{duration:1300,delay:2100});
+  /* 3) presentación: escudo, institución, promoción, "presentan" */
+  const B=3300, intro=$('intro'), sh=$('inShield');
+  intro.classList.add('on');
+  T(intro,[{opacity:0},{opacity:1}],{duration:700,delay:B-500});
+  T($('saltar'),[{opacity:0,visibility:'visible'},{opacity:1,visibility:'visible'}],{duration:600,delay:B+800});
+  T(sh,[{opacity:0,visibility:'visible',transform:'translateY(18px) scale(.78)'},{opacity:1,visibility:'visible',transform:'none'}],{duration:1300,delay:B,easing:'cubic-bezier(.2,.8,.2,1)'});
+  T($('inInst'),yIn(18,-14,[.28,.8]),{duration:2400,delay:B+800,easing:'linear'});
+  T($('inClass'),yIn(18,-14,[.28,.8]),{duration:2300,delay:B+3000,easing:'linear'});
+  T($('inPres'),yIn(22,-14,[.3,.78]),{duration:2100,delay:B+5200,easing:'linear'});
+  /* 4) el escudo vuela hasta la cabecera y aparece la página */
   setTimeout(()=>{
-    $('cover').remove();
-    document.documentElement.classList.remove('locked');
-    $('hdr').classList.add('show'); $('tk').classList.add('show');
-    scrollTo(0,0);
-    observe();
-  },reduce?700:3200);
+    if(listo) return;
+    const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||58;
+    const padL=Math.max(18,parseFloat(getComputedStyle($('hdr')).paddingLeft)||18);
+    const tw=innerWidth>=760?28:28, tx=padL+tw/2, ty=hh/2;
+    const r=sh.getBoundingClientRect();
+    const dx=tx-(r.left+r.width/2), dy=ty-(r.top+r.height/2), k=tw/r.width;
+    T(sh,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:1250,easing:'cubic-bezier(.6,0,.25,1)'});
+    T(intro,[{opacity:1},{opacity:0}],{duration:900,delay:250});
+    setTimeout(()=>{ if(listo) return; $('hdr').classList.add('show'); $('tk').classList.add('show'); },500);
+    setTimeout(revelarPagina,350);
+    setTimeout(finalizar,1450);
+  },B+7200);
 }
-$('abrir').onclick=abrir; $('abrir2').onclick=abrir;
+$('abrir').onclick=abrir; $('abrir2').onclick=abrir; $('saltar').onclick=finalizar;
 $('music').onclick=()=>{
   if(!audio){audio=new Audio(MUSICA);audio.loop=true;audio.volume=.55}
   if(audio.paused){audio.play().catch(()=>{});$('music').classList.remove('paused')}else{audio.pause();$('music').classList.add('paused')}
