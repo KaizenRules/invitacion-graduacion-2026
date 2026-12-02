@@ -537,6 +537,14 @@ const GRADUADAS = [
  ['YAURICASA TUCTO','Dafne Nicol']
 ];
 
+const VERSION='2026-12-02-b';
+/* si el navegador guardó una copia vieja de la página, se recarga sola una vez con la nueva */
+(async()=>{try{
+  if(sessionStorage.getItem('recargada'))return;
+  const t=await (await fetch(location.pathname,{cache:'no-store'})).text();
+  const m=t.match(/const VERSION='([^']+)'/);
+  if(m&&m[1]!==VERSION){sessionStorage.setItem('recargada','1');location.reload()}
+}catch(e){}})();
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -605,13 +613,13 @@ async function cargarMensajes(){
   mensajes=[...store.local().filter(m=>!vistos.has(m.t+'|'+m.n)),...remoto].filter(m=>!/^\s*prueba/i.test(m.n||'')).sort((a,b)=>b.t-a.t);
   pintar();
 }
-const BIENVENIDA={p:'Toda la promoción',m:'Que cada deseo escrito aquí las acompañe en esta nueva etapa. Gracias por ser parte de este día tan especial.'};
+const BIENVENIDA={p:'Toda la promoción',m:'Que cada deseo escrito aquí las acompañe en esta nueva etapa. Gracias por ser parte de este día tan especial.',n:'Hoober'};
 function nota(m,i,fija){
   const d=document.createElement('article');d.className='note'+(fija?' fija':'');d.style.rotate=fija?'0deg':((i*37%20)/10-1)+'deg';
   const a=document.createElement('div');a.className='para';a.textContent='Para: '+m.p;
   const p=document.createElement('p');p.textContent=m.m;
   d.append(a,p);
-  if(!fija){const n=document.createElement('div');n.className='de';n.textContent='— '+m.n;d.append(n)}
+  const n=document.createElement('div');n.className='de';n.textContent='— '+m.n;d.append(n);
   return d;
 }
 function pintar(){
@@ -677,7 +685,8 @@ function loop(){
 
 /* ======== DESATAR EL LAZO + PRESENTACIÓN ======== */
 let audio=null, abierto=false, listo=false, revelada=false;
-const T=(el,kf,o)=>el.animate(kf,Object.assign({duration:600,fill:'forwards',easing:'cubic-bezier(.45,0,.25,1)'},o));
+const ANIMS=[];
+const T=(el,kf,o)=>{const a=el.animate(kf,Object.assign({duration:600,fill:'forwards',easing:'cubic-bezier(.45,0,.25,1)'},o));ANIMS.push(a);return a};
 const yIn=(a,b,off)=>[{opacity:0,transform:`translateY(${a}px)`},{opacity:1,transform:'none',offset:off[0]},{opacity:1,transform:'none',offset:off[1]},{opacity:0,transform:`translateY(${b}px)`}];
 function revelarPagina(){
   if(revelada) return; revelada=true;
@@ -686,7 +695,7 @@ function revelarPagina(){
 }
 function finalizar(){
   if(listo) return; listo=true;
-  document.getAnimations().forEach(a=>a.cancel());
+  ANIMS.forEach(a=>{try{a.cancel()}catch(e){}});
   ['cover','intro','inShield','saltar'].forEach(i=>{const e=$(i);if(e)e.remove()});
   $('hdr').classList.add('show'); $('tk').classList.add('show'); $('brand').classList.add('landed');
   revelarPagina();
