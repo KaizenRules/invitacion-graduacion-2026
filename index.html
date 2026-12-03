@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2418">
 <title>Graduación Promoción 2026 · Mg. María Curipaco Paytán · I.E. 36001 Las Verdes</title>
-<meta name="description" content="Graduación de la Promoción 2026 Mg. María Curipaco Paytán, 6to A, I.E. 36001 Las Verdes. Sábado 26 de diciembre, 4:00 p.m.">
+<meta name="description" content="Graduación de la Promoción 2026 Mg. María Curipaco Paytán, 6to A, I.E. 36001 Las Verdes. Sábado 26 de diciembre, 3:00 p.m.">
 <meta property="og:title" content="Invitación Especial · Graduación Promoción 2026">
-<meta property="og:description" content="Promoción Mg. María Curipaco Paytán · Sábado 26 de diciembre, 4:00 p.m. Abre tu invitación 💌">
+<meta property="og:description" content="Promoción Mg. María Curipaco Paytán · Sábado 26 de diciembre, 3:00 p.m. Abre tu invitación 💌">
 <meta property="og:image" content="https://kaizenrules.github.io/invitacion-graduacion-2026/assets/foto1.jpg">
 <meta property="og:url" content="https://kaizenrules.github.io/invitacion-graduacion-2026/">
 <meta property="og:type" content="website">
@@ -403,10 +403,10 @@ html.visor-on,html.visor-on body{overflow:hidden}
       <figure class="hero-ph rv"><img src="assets/foto1.jpg" alt="Las graduadas de la Promoción 2026 con sus docentes, en toga y birrete"><figcaption>Promoción 2026 · 6to “A”</figcaption></figure>
       <div class="hero-txt">
       <span class="kick rv">Graduación · I.E. 36001 Las Verdes</span>
-      <h1 class="rv"><span>Promoción 2026</span><b class="mg">Mg.</b> María Curipaco Paytán</h1>
+      <h1 class="rv"><span>Nombre de la Promoción 2026</span><b class="mg">Mg.</b> María Curipaco Paytán</h1>
       <div class="meta rv">
         <div><b>26 de diciembre</b><small>Sábado</small></div>
-        <div><b>4:00 p. m.</b><small>Hora</small></div>
+        <div><b>3:00 p. m.</b><small>Hora</small></div>
         <div><b>6to “A”</b><small>Sección</small></div>
       </div>
       <p class="sub rv">Con el cariño de nuestras familias, los invitamos a la ceremonia de graduación de nuestra promoción.</p>
@@ -477,7 +477,7 @@ html.visor-on,html.visor-on body{overflow:hidden}
         <span class="kick rv">Fecha y lugar</span>
         <h2 class="rv">Salón San<br><em>Juan Evangelista</em></h2>
         <address class="rv">Jr./Av. San Juan Evangelista S/N<br>Ascensión · Huancavelica</address>
-        <div class="when rv"><div><small>Fecha</small><b>Sáb. 26 de diciembre</b></div><div><small>Hora</small><b>4:00 p. m.</b></div></div>
+        <div class="when rv"><div><small>Fecha</small><b>Sáb. 26 de diciembre</b></div><div><small>Hora</small><b>3:00 p. m.</b></div></div>
         <div class="crew rv">
           <div><small>Profesora del 6to “A”</small><p>Lic. Marleny Condori Matamoros</p></div>
           <div><small>Nuestros padrinos</small><p>Abg. Melquiades Molina Sedano<em>Joel Molina y esposa Josefina Gaspar</em></p></div>
@@ -575,7 +575,7 @@ html.visor-on,html.visor-on body{overflow:hidden}
 
 <script>
 /* ======== DATOS EDITABLES ======== */
-const FECHA = new Date('2026-12-26T16:00:00-05:00'); // hora de Perú
+const FECHA = new Date('2026-12-26T15:00:00-05:00'); // hora de Perú
 const WHATSAPP = '51944644111';
 const MUSICA = 'assets/musica.mp3'; // "Lleven su luz" — canción de graduación
 // Para que los mensajes los vea TODO el mundo, pega aquí la URL de la hoja de Google (ver docs/MENSAJES-GOOGLE-SHEETS.md).
@@ -667,7 +667,7 @@ async function cargarMensajes(){
   mensajes=[...store.local().filter(m=>!vistos.has(m.t+'|'+m.n)),...remoto].filter(m=>!/^\s*prueba/i.test(m.n||'')).sort((a,b)=>b.t-a.t);
   pintar();
 }
-const BIENVENIDA={p:'Toda la promoción',m:'Que cada deseo escrito aquí las acompañe en esta nueva etapa. Gracias por ser parte de este día tan especial.',n:'Hoober'};
+const BIENVENIDA={p:'Toda la promoción',m:'Que cada deseo escrito aquí las acompañe en esta nueva etapa. Gracias por ser parte de este día tan especial.',n:'JUNTA DIRECTIVA 6TO “A”'};
 function nota(m,i,fija){
   const d=document.createElement('article');d.className='note'+(fija?' fija':'');d.style.rotate=fija?'0deg':((i*37%20)/10-1)+'deg';
   const a=document.createElement('div');a.className='para';a.textContent='Para: '+m.p;
@@ -902,7 +902,7 @@ iniciarFotos();
 /* ======== CALENDARIO (.ics) ======== */
 $('ics').onclick=()=>{
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','BEGIN:VEVENT','UID:graduacion-2026-36001@invitacion',
-   'DTSTAMP:20261201T000000Z','DTSTART:20261226T210000Z','DTEND:20261227T010000Z',
+   'DTSTAMP:20261201T000000Z','DTSTART:20261226T200000Z','DTEND:20261227T000000Z',
    'SUMMARY:Graduación Promoción 2026 Mg. María Curipaco Paytán',
    'LOCATION:Salón de Recepciones San Juan Evangelista\\, Ascensión\\, Huancavelica',
    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es la graduación','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -912,7 +912,7 @@ $('ics').onclick=()=>{
 /* ======== CONFIRMAR POR WHATSAPP ======== */
 $('f').onsubmit=e=>{
   e.preventDefault();
-  const msg=`Hola, soy ${$('n').value.trim()}. Confirmo mi asistencia a la graduación de la Promoción Mg. María Curipaco Paytán (26 de diciembre, 4:00 p.m.). Asistiremos ${$('p').value} persona(s). ¡Gracias por la invitación!`;
+  const msg=`Hola, soy ${$('n').value.trim()}. Confirmo mi asistencia a la graduación de la Promoción Mg. María Curipaco Paytán (26 de diciembre, 3:00 p.m.). Asistiremos ${$('p').value} persona(s). ¡Gracias por la invitación!`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   $('ok').textContent='Gracias, te esperamos.';
 };
